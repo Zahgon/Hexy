@@ -24,7 +24,7 @@ def make_key_from_coordinates(indexes):
     :param indexes: the indexes of a hex. nx2, n=number of index pairs
     :return: key for hashing based on index.
     """
-    return [str(int(index[0])) + ',' + str(int(index[1])) for index in indexes]
+    pass
 
 
 def solve_for_indexes(hexes):
@@ -34,9 +34,7 @@ def solve_for_indexes(hexes):
                   nx2, n=number of hexes
     :return: indexes of `hexes`
     """
-    if hexes.shape[1] != 2:
-        raise IncorrectCoordinatesError("Must be axial coordinates!")
-    return np.linalg.solve(bases_mat, hexes.T).T
+    pass
 
 
 class HexMap:
@@ -44,13 +42,13 @@ class HexMap:
         self._map = {}
 
     def keys(self):
-        yield from self._map.keys()
+        pass
 
     def values(self):
-        yield from self._map.values()
+        pass
 
     def items(self):
-        yield from self._map.items()
+        pass
 
     def __len__(self):
         return self._map.__len__()
@@ -77,15 +75,10 @@ class HexMap:
             self._map[key] = hex
 
     def setitem_direct(self, key, value):
-        if key in self._map.keys():
-            raise HexExistsError("key " + key + " already exists.")
-
-        self._map[key] = value
+        pass
 
     def overwrite_entries(self, coordinates, hex):
-        keys = make_key_from_coordinates(coordinates)
-        for key in keys:
-            self._map[key] = hex
+        pass
 
     def __delitem__(self, coordinates):
         if len(coordinates.shape) == 1:

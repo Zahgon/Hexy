@@ -38,13 +38,7 @@ def radius_from_hexes(hexes):
     :return: The radius of a spiral as an integer.
     :rtype: int
     """
-    if type(hexes) != int:
-        raise TypeError(
-            "radius_from_hexes() argument must be an integer, not {}".format(
-                type(hexes)
-            )
-        )
-    return np.ceil(math.sqrt((hexes - 1) / 3 + 1 / 4) - 1 / 2)
+    pass
 
 
 def get_cube_distance(hex_start, hex_end):
@@ -66,7 +60,7 @@ def get_neighbor(hex, direction):
     :param direction: A direction from the DIR class.
     :return: The location of the neighbor in cube coordinates.
     """
-    return hex + direction
+    pass
 
 
 def get_ring(center, radius):
@@ -98,7 +92,7 @@ def get_disk(center, radius):
     :param radius: The distance from `center` of the hexes we want.
     :return: An array of locations of the hexes that are within `radius` units away from `center`.
     """
-    return get_spiral(center, 0, radius)
+    pass
 
 
 def get_spiral(center, radius_start=1, radius_end=2):
@@ -154,11 +148,7 @@ def axial_to_cube(axial):
     :param axial: A coordinate in axial form.
     :return: `axial` in cube form.
     """
-    x = axial[:, 0]
-    z = axial[:, 1]
-    y = -x - z
-    cube_coords = np.vstack((x, y, z)).T
-    return cube_coords
+    pass
 
 
 def axial_to_pixel(axial, radius):
@@ -168,8 +158,7 @@ def axial_to_pixel(axial, radius):
     :param radius: Radius of all hexagons.
     :return: `axial` in pixel coordinates.
     """
-    pos = radius * axial_to_pixel_mat.dot(axial.T)
-    return pos.T
+    pass
 
 
 def cube_to_pixel(cube, radius):
@@ -179,8 +168,7 @@ def cube_to_pixel(cube, radius):
     :param radius: Radius of all hexagons.
     :return: `cube` in pixel coordinates.
     """
-    in_axial_form = cube_to_axial(cube)
-    return axial_to_pixel(in_axial_form, radius)
+    pass
 
 
 def pixel_to_cube(pixel, radius):
@@ -190,8 +178,7 @@ def pixel_to_cube(pixel, radius):
     :param radius: Radius of all hexagons.
     :return: `pixel` in cube coordinates.
     """
-    axial = pixel_to_axial_mat.dot(pixel.T) / radius
-    return cube_round(axial_to_cube(axial.T))
+    pass
 
 
 def pixel_to_axial(pixel, radius):
@@ -201,8 +188,7 @@ def pixel_to_axial(pixel, radius):
     :param radius: Radius of all hexagons.
     :return: `pixel` in axial coordinates.
     """
-    cube = pixel_to_cube(pixel, radius)
-    return cube_to_axial(cube)
+    pass
 
 
 def cube_round(cubes):
@@ -232,4 +218,4 @@ def axial_round(axial):
     :param axial: A location in axial form. nx2
     :return: The location of the center of the nearest hex in axial coordinates.
     """
-    return cube_to_axial(cube_round(axial_to_cube(axial)))
+    pass
